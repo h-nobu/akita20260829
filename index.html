@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大曲の花火 ＆ リゾートしらかみ 2日間</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Shippori+Mincho:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0a0b14;
+    --deep: #0f1220;
+    --card: #141828;
+    --border: #1e2438;
+    --gold: #d4a843;
+    --gold-light: #f0c96a;
+    --sakura: #e8607a;
+    --sky: #5b9bd5;
+    --sea: #3a7fa8;
+    --cream: #f5edd8;
+    --muted: #8a92a8;
+    --text: #e8e0d0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--night);
+    color: var(--text);
+    font-family: 'Noto Serif JP', serif;
+    font-size: 14px;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* 星空背景 */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(91,155,213,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(212,168,67,0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .stars::before, .stars::after {
+    content: '';
+    position: absolute;
+    width: 2px; height: 2px;
+    border-radius: 50%;
+    background: white;
+    box-shadow:
+      120px 40px 0 rgba(255,255,255,0.6),
+      300px 90px 0 rgba(255,255,255,0.4),
+      80px 160px 0 rgba(255,255,255,0.3),
+      450px 30px 0 rgba(255,255,255,0.7),
+      600px 120px 0 rgba(255,255,255,0.5),
+      750px 60px 0 rgba(255,255,255,0.4),
+      900px 200px 0 rgba(255,255,255,0.6),
+      200px 280px 0 rgba(255,255,255,0.3),
+      500px 300px 0 rgba(255,255,255,0.5),
+      1100px 50px 0 rgba(255,255,255,0.4),
+      1200px 180px 0 rgba(255,255,255,0.6),
+      50px 350px 0 rgba(255,255,255,0.3),
+      350px 400px 0 rgba(255,255,255,0.5),
+      700px 380px 0 rgba(255,255,255,0.4),
+      1000px 320px 0 rgba(255,255,255,0.3),
+      150px 500px 0 rgba(255,255,255,0.6),
+      850px 480px 0 rgba(255,255,255,0.4);
+  }
+  .stars::after {
+    width: 1px; height: 1px;
+    box-shadow:
+      220px 70px 0 rgba(255,255,255,0.5),
+      400px 150px 0 rgba(255,255,255,0.3),
+      650px 80px 0 rgba(255,255,255,0.6),
+      1050px 130px 0 rgba(255,255,255,0.4),
+      1300px 90px 0 rgba(255,255,255,0.5),
+      30px 230px 0 rgba(255,255,255,0.3),
+      950px 250px 0 rgba(255,255,255,0.5),
+      550px 350px 0 rgba(255,255,255,0.4),
+      1150px 400px 0 rgba(255,255,255,0.3),
+      250px 450px 0 rgba(255,255,255,0.6);
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* ヘッダー */
+  .hero {
+    text-align: center;
+    padding: 50px 0 40px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+    position: relative;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--sakura));
+  }
+
+  .tour-badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(22px, 5vw, 32px);
+    font-weight: 800;
+    line-height: 1.4;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+  .hero h1 span.hi {
+    color: var(--gold);
+  }
+  .hero h1 span.midpoint {
+    color: var(--muted);
+    font-weight: 300;
+    margin: 0 6px;
+  }
+
+  .hero-sub {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 28px;
+  }
+
+  .info-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 20px;
+    font-size: 12px;
+  }
+  .info-chip {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--muted);
+  }
+  .info-chip .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+  .info-chip.confirmed .dot { background: #6bc98a; }
+  .info-chip.price { color: var(--gold-light); font-weight: 600; }
+
+  /* 日付ヘッダー */
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 36px 0 20px;
+  }
+  .day-label {
+    flex-shrink: 0;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--night);
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    padding: 6px 14px;
+    border-radius: 4px;
+  }
+  .day-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--cream);
+  }
+  .day-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+  }
+
+  /* タイムライン */
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+    border-left: 1px solid var(--border);
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 24px;
+    animation: fadeIn 0.5s ease both;
+  }
+
+  .tl-dot {
+    position: absolute;
+    left: -34px;
+    top: 5px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--deep);
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+  }
+  .tl-dot.gold { border-color: var(--gold); background: var(--gold); }
+  .tl-dot.sakura { border-color: var(--sakura); background: var(--sakura); }
+  .tl-dot.sky { border-color: var(--sky); background: var(--sky); }
+
+  .tl-time {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+
+  .tl-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .tl-card.highlight {
+    border-color: rgba(212,168,67,0.3);
+    background: linear-gradient(135deg, rgba(212,168,67,0.06), var(--card));
+  }
+  .tl-card.sea-card {
+    border-color: rgba(58,127,168,0.3);
+    background: linear-gradient(135deg, rgba(58,127,168,0.06), var(--card));
+  }
+
+  .tl-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+  .tl-title .icon {
+    margin-right: 6px;
+    font-style: normal;
+  }
+
+  .tl-body {
+    font-size: 13px;
+    color: #a8b0c4;
+    line-height: 1.8;
+  }
+
+  /* 矢印 */
+  .arrow-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0 8px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .arrow-row::before {
+    content: '↓';
+    color: var(--gold);
+    font-size: 14px;
+  }
+
+  /* タグ */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid;
+  }
+  .tag.gold { border-color: rgba(212,168,67,0.5); color: var(--gold-light); }
+  .tag.red { border-color: rgba(232,96,122,0.5); color: #f08098; }
+  .tag.blue { border-color: rgba(91,155,213,0.5); color: #8bbfe0; }
+  .tag.green { border-color: rgba(107,201,138,0.5); color: #8bd4a8; }
+
+  /* 食べ物リスト */
+  .food-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .food-item {
+    font-size: 12px;
+    color: #a8b0c4;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3px 10px;
+  }
+  .food-item::before { content: '▷ '; color: var(--gold); font-size: 9px; }
+
+  /* 注意事項・持ち物 */
+  .section-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 40px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .highlight-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .highlight-box.camera { border-left-color: var(--sky); }
+  .highlight-box.warn { border-left-color: var(--sakura); }
+
+  .hl-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gold-light);
+    margin-bottom: 6px;
+    letter-spacing: 0.06em;
+  }
+  .highlight-box.camera .hl-title { color: var(--sky); }
+  .highlight-box.warn .hl-title { color: #f08098; }
+
+  .hl-body {
+    font-size: 12px;
+    color: #8a92a8;
+    line-height: 1.9;
+  }
+
+  .gear-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .gear-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #8a92a8;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+  }
+  .gear-item .gi { font-size: 16px; }
+
+  /* 仕切り */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 36px 0;
+  }
+
+  /* フッター */
+  .footer {
+    text-align: center;
+    padding-top: 30px;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 2;
+  }
+  .footer strong { color: var(--gold); }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 480px) {
+    .gear-grid { grid-template-columns: 1fr; }
+    .info-row { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="wrap">
+
+  <!-- ヘッダー -->
+  <div class="hero">
+    <div class="tour-badge">コース B2185 ／ 催行確定済</div>
+    <h1>
+      <span class="hi">大曲の花火</span>
+      <span class="midpoint">＆</span>
+      リゾートしらかみ
+    </h1>
+    <p class="hero-sub">2026年 8月29日（土）〜 30日（日）　2日間 ／ 大宮発着</p>
+    <div class="info-row">
+      <div class="info-chip"><span class="dot"></span>宿泊：ホテルメトロポリタン秋田</div>
+      <div class="info-chip price"><span class="dot"></span>192,000円（2名）</div>
+      <div class="info-chip"><span class="dot"></span>添乗員同行</div>
+      <div class="info-chip confirmed"><span class="dot"></span>催行確定</div>
+    </div>
+  </div>
+
+  <!-- 1日目 -->
+  <div class="day-header">
+    <div class="day-label">DAY 1</div>
+    <div class="day-title">8月29日（土）　大曲の花火大会</div>
+    <div class="day-line"></div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-time">11:00〜12:00頃（最終行程表で確定）</div>
+      <div class="tl-card">
+        <div class="tl-title"><i class="icon">🚉</i>大宮駅　集合・出発</div>
+        <div class="tl-body">
+          添乗員と合流。秋田新幹線「こまち」（普通車指定席）で出発。<br>
+          車内で駅弁や軽食もおすすめです。
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-time">15:00頃</div>
+      <div class="tl-card">
+        <div class="tl-title"><i class="icon">🚄</i>大曲駅　到着</div>
+        <div class="tl-body">
+          徒歩で花火会場へ移動。<br>
+          <span style="color:var(--muted)">会場まで約 2〜3km ／ 徒歩 40〜60分</span>
+        </div>
+        <div class="tags">
+          <span class="tag gold">歩きやすい靴必須</span>
+          <span class="tag red">コインロッカー利用不可</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot gold"></div>
+      <div class="tl-time">17:00頃〜　夜まで</div>
+      <div class="tl-card highlight">
+        <div class="tl-title"><i class="icon">🎆</i>全国花火競技大会「大曲の花火」</div>
+        <div class="tl-body">
+          日本最高峰の花火競技大会。有料イス席付き。<br>
+          創造花火・10号芯入割物など最高峰の花火を鑑賞。
+        </div>
+        <div class="tags" style="margin-top:10px">
+          <span class="tag gold">有料イス席付き</span>
+          <span class="tag red">日本最高峰</span>
+        </div>
+        <div style="margin-top:12px; font-size:12px; color:var(--muted)">🍽 会場内　自由夕食</div>
+        <div class="food-list">
+          <span class="food-item">横手焼きそば</span>
+          <span class="food-item">比内地鶏串</span>
+          <span class="food-item">きりたんぽ</span>
+          <span class="food-item">稲庭うどん</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-time">花火終了後</div>
+      <div class="tl-card">
+        <div class="tl-title"><i class="icon">🚶</i>会場　→　大曲駅　→　秋田駅</div>
+        <div class="tl-body">
+          混雑回避のため少し早めに会場出発。<br>
+          徒歩で大曲駅へ戻り、秋田新幹線で秋田駅へ移動。
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot sakura"></div>
+      <div class="tl-time">23:20〜24:10頃</div>
+      <div class="tl-card">
+        <div class="tl-title"><i class="icon">🏨</i>秋田駅到着　→　ホテルへ</div>
+        <div class="tl-body">
+          ホテルメトロポリタン秋田（駅直結）チェックイン。<br>
+          秋田駅周辺の散策や、コンビニで地酒・おつまみを購入するのもおすすめ。<br>
+          翌日の撮影に備えて早めに休憩を。
+        </div>
+        <div class="tags" style="margin-top:8px">
+          <span class="tag blue">駅直結</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- 2日目 -->
+  <div class="day-header">
+    <div class="day-label" style="background: linear-gradient(135deg, var(--sea), var(--sky)); color: white;">DAY 2</div>
+    <div class="day-title">8月30日（日）　リゾートしらかみ・五能線</div>
+    <div class="day-line"></div>
+  </div>
+
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-dot sky"></div>
+      <div class="tl-time">朝食</div>
+      <div class="tl-card">
+        <div class="tl-title"><i class="icon">🌅</i>ホテルで朝食　秋田名物</div>
+        <div class="food-list">
+          <span class="food-item">いぶりがっこ</span>
+          <span class="food-item">比内地鶏料理</span>
+          <span class="food-item">だまこ鍋</span>
+          <span class="food-item">秋田米</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-time">8:00頃</div>
+      <div class="tl-card">
+        <div class="tl-title"><i class="icon">🚉</i>ホテル出発　→　秋田駅</div>
+        <div class="tl-body">駅直結なのでスムーズに移動。</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot sky"></div>
+      <div class="tl-time">午前〜昼　秋田駅発</div>
+      <div class="tl-card sea-card">
+        <div class="tl-title"><i class="icon">🚃</i>リゾートしらかみ　乗車</div>
+        <div class="tl-body">
+          五能線を走る人気観光列車。日本海の絶景が続く車窓を堪能。<br>
+          窓側席で撮影を存分に楽しめます。
+        </div>
+        <div style="margin-top:10px; font-size:12px; color:var(--sky);">📷 撮影ポイント</div>
+        <div class="tags" style="margin-top:6px">
+          <span class="tag blue">日本海の絶景</span>
+          <span class="tag blue">岩館海岸</span>
+          <span class="tag blue">深浦付近</span>
+          <span class="tag blue">千畳敷周辺</span>
+          <span class="tag blue">男鹿半島方面</span>
+        </div>
+        <div style="margin-top:12px; padding:10px 12px; background:rgba(58,127,168,0.08); border-radius:6px; border:1px solid rgba(58,127,168,0.2)">
+          <div style="font-size:12px; color:var(--sky); margin-bottom:4px;">🍱 昼食（ツアー込み）</div>
+          <div style="font-size:13px; color:var(--cream); font-family:'Shippori Mincho',serif; font-weight:600;">鶏めし弁当</div>
+          <div style="font-size:12px; color:var(--muted);">車窓を眺めながらいただきます</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-time">午後</div>
+      <div class="tl-card">
+        <div class="tl-title"><i class="icon">🚅</i>新青森駅　→　東北新幹線　→　大宮駅</div>
+        <div class="tl-body">
+          五能線を北上し新青森駅到着。東北新幹線に乗り換えて大宮へ。
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot sakura"></div>
+      <div class="tl-time">17:00〜19:10頃</div>
+      <div class="tl-card">
+        <div class="tl-title"><i class="icon">🏠</i>大宮駅到着　→　帰宅</div>
+        <div class="tl-body">
+          大宮駅解散。<br>
+          埼京線で戸田駅へ。お疲れさまでした。
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- 撮影・持ち物 -->
+  <div class="section-title">のぶさんの見どころ</div>
+
+  <div class="highlight-box camera">
+    <div class="hl-title">📷 撮影チャンス</div>
+    <div class="hl-body">
+      大曲の花火（日本最高峰・夜間撮影）／ 秋田駅夜景 ／ 五能線・日本海の海岸風景 ／ リゾートしらかみ車両
+    </div>
+  </div>
+
+  <div class="highlight-box">
+    <div class="hl-title">🚃 乗車する列車</div>
+    <div class="hl-body">
+      秋田新幹線「こまち」／ リゾートしらかみ（五能線）／ 東北新幹線
+    </div>
+  </div>
+
+  <div class="section-title">持ち物チェック</div>
+
+  <div class="gear-grid">
+    <div class="gear-item"><span class="gi">🌧</span>レインウェア（傘は不向き）</div>
+    <div class="gear-item"><span class="gi">🪑</span>折りたたみ座布団</div>
+    <div class="gear-item"><span class="gi">💧</span>飲み物</div>
+    <div class="gear-item"><span class="gi">🔋</span>モバイルバッテリー</div>
+    <div class="gear-item"><span class="gi">🔭</span>小型双眼鏡</div>
+    <div class="gear-item"><span class="gi">📷</span>カメラ（望遠・標準ズーム）</div>
+    <div class="gear-item"><span class="gi">👟</span>歩きやすい靴</div>
+  </div>
+
+  <div class="highlight-box warn" style="margin-top:16px">
+    <div class="hl-title">⚠️ 注意事項</div>
+    <div class="hl-body">
+      大曲駅のコインロッカーは利用できません。荷物はリュックや肩掛けバッグ中心でまとめてください。
+    </div>
+  </div>
+
+  <!-- フッター -->
+  <div class="footer">
+    <strong>大曲の花火 ＆ リゾートしらかみ 2日間</strong><br>
+    2026年 8月29日（土）〜 30日（日）　コース B2185<br>
+    ホテルメトロポリタン秋田 泊　／　大宮駅発着
+  </div>
+
+</div>
+</body>
+</html>
